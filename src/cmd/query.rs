@@ -93,9 +93,8 @@ impl Query {
         now: Epoch,
         keywords: &[String],
     ) -> impl Iterator<Item = Dir<'b>> + use<'a, 'b> {
-        let mut options = StreamOptions::new(now)
-            .with_keywords(keywords)
-            .with_base_dir(self.base_dir.clone());
+        let mut options =
+            StreamOptions::new(now).with_keywords(keywords).with_base_dir(self.base_dir.clone());
         if !self.all {
             options = options.with_exists(true).with_resolve_symlinks(config::resolve_symlinks());
         }
@@ -139,9 +138,9 @@ impl Query {
         suffix_query: SuffixQuery,
     ) -> Result<()> {
         if self.interactive {
-            if self.query_interactive_normal(db, now)? {
-                Ok(())
-            } else if self.query_interactive_suffix(db, now, &suffix_query)? {
+            if self.query_interactive_normal(db, now)?
+                || self.query_interactive_suffix(db, now, &suffix_query)?
+            {
                 Ok(())
             } else {
                 anyhow::bail!("no match found")
