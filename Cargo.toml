@@ -9,7 +9,7 @@ name = "zoxide"
 readme = "README.md"
 repository = "https://github.com/ajeetdsouza/zoxide"
 rust-version = "1.95.0"
-version = "0.11.0"
+version = "0.11.0-u0"
 
 [badges]
 maintenance = { status = "actively-developed" }
